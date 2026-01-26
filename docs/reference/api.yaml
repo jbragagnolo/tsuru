@@ -6680,18 +6680,7 @@ definitions:
         format: byte
         description: Raw BSON data
   EventCustomData:
-    description: Parsed custom data - EventInfoCustomData format
-    type: object
-    properties:
-      Start:
-        type: object
-        description: Start custom data (any type)
-      End:
-        type: object
-        description: End custom data (any type)
-      Other:
-        type: object
-        description: Other custom data (any type)
+    description: Parsed custom data - EventInfoCustomData format (Start, End, Other fields can be arrays, objects, or any other type)
   Event:
     description: Tsuru event
     type: object
