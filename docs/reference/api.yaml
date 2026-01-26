@@ -6554,32 +6554,40 @@ definitions:
     properties:
       Type:
         type: string
+        description: Target type (e.g., app, job, pool, service, etc.)
       Value:
         type: string
+        description: Target value (e.g., app name, pool name)
   EventExtraTarget:
     description: Event extra target
     type: object
     properties:
       Target:
         $ref: "#/definitions/EventTarget"
+        description: The additional target
       Lock:
         type: boolean
+        description: Whether this target should be locked
   EventKind:
     description: Event kind
     type: object
     properties:
       Type:
         type: string
+        description: Kind type (e.g., permission, internal)
       Name:
         type: string
+        description: Kind name (specific action name)
   EventOwner:
     description: Event owner
     type: object
     properties:
       Type:
         type: string
+        description: Owner type (user, app, internal, token)
       Name:
         type: string
+        description: Owner name (e.g., user email, app name)
   EventLogEntry:
     description: Event structured log entry
     type: object
@@ -6587,143 +6595,187 @@ definitions:
       Date:
         type: string
         format: date-time
+        description: Timestamp of the log entry
       Message:
         type: string
+        description: Log message
   EventPermissionContext:
     description: Permission context
     type: object
     properties:
       CtxType:
         type: string
+        description: Context type
       Value:
         type: string
+        description: Context value
   EventAllowedPermission:
     description: Allowed permission
     type: object
     properties:
       Scheme:
         type: string
+        description: Permission scheme name
       Contexts:
         type: array
         items:
           $ref: "#/definitions/EventPermissionContext"
+        description: Permission contexts (optional)
   EventCancelInfo:
     description: Event cancellation information
     type: object
     properties:
       Owner:
         type: string
+        description: Who requested the cancellation
       StartTime:
         type: string
         format: date-time
+        description: When cancellation was requested
       AckTime:
         type: string
         format: date-time
+        description: When cancellation was acknowledged
       Reason:
         type: string
+        description: Reason for cancellation
       Asked:
         type: boolean
+        description: Whether cancellation was requested
       Canceled:
         type: boolean
+        description: Whether the event was actually canceled
   EventTrackedInstance:
     description: Tracked instance information
     type: object
     properties:
       Name:
         type: string
+        description: Instance name
       Port:
         type: string
+        description: Instance port
       TLSPort:
         type: string
+        description: Instance TLS port
       Addresses:
         type: array
         items:
           type: string
+        description: Instance addresses
       LastUpdate:
         type: string
         format: date-time
+        description: Last update timestamp
   EventStartCustomData:
-    description: Raw custom data (BSON encoded)
+    description: Raw custom data (BSON encoded) - LegacyBSONRaw format
     type: object
     properties:
       Kind:
-        type: number
+        type: integer
+        format: int8
+        description: BSON type identifier (byte)
       Data:
         type: string
         format: byte
+        description: Raw BSON data
   EventCustomData:
-    description: Parsed custom data
+    description: Parsed custom data - EventInfoCustomData format
     type: object
     properties:
       Start:
-        type: array
-        items:
-          type: object
+        type: object
+        description: Start custom data (any type)
       End:
-        type: array
-        items:
-          type: object
+        type: object
+        description: End custom data (any type)
       Other:
-        type: array
-        items:
-          type: object
+        type: object
+        description: Other custom data (any type)
   Event:
     description: Tsuru event
     type: object
     properties:
+      ID:
+        type: string
+        description: MongoDB ObjectID as string (bson _id field)
       UniqueID:
         type: string
+        description: Unique identifier as ObjectID string
       Lock:
         $ref: "#/definitions/EventTarget"
+        description: Optional lock target
       StartTime:
         type: string
         format: date-time
+        description: Event start time
       EndTime:
         type: string
         format: date-time
+        description: Event end time (optional)
       ExpireAt:
         type: string
         format: date-time
+        description: When the event expires and can be removed (optional)
       Target:
         $ref: "#/definitions/EventTarget"
+        description: Main event target
       ExtraTargets:
         type: array
         items:
           $ref: "#/definitions/EventExtraTarget"
+        description: Additional targets for this event
       Kind:
         $ref: "#/definitions/EventKind"
+        description: Event kind (type and name)
       Owner:
         $ref: "#/definitions/EventOwner"
+        description: Event owner (who triggered it)
       SourceIP:
         type: string
+        description: IP address from which the event was triggered
       LockUpdateTime:
         type: string
         format: date-time
+        description: Last time the lock was updated
       Error:
         type: string
+        description: Error message if the event failed
       Log:
         type: string
+        description: Event log (plain text, optional)
       StructuredLog:
         type: array
         items:
           $ref: "#/definitions/EventLogEntry"
+        description: Structured log entries
       CancelInfo:
         $ref: "#/definitions/EventCancelInfo"
+        description: Cancellation information
       Cancelable:
         type: boolean
+        description: Whether this event can be canceled
       Running:
         type: boolean
+        description: Whether this event is currently running
       Allowed:
         $ref: "#/definitions/EventAllowedPermission"
+        description: Permissions allowed for this event
       AllowedCancel:
         $ref: "#/definitions/EventAllowedPermission"
+        description: Permissions allowed to cancel this event
       Instance:
         $ref: "#/definitions/EventTrackedInstance"
+        description: Tracked instance information
       StartCustomData:
         $ref: "#/definitions/EventStartCustomData"
+        description: Custom data at event start (legacy BSON format, optional)
       EndCustomData:
         $ref: "#/definitions/EventStartCustomData"
+        description: Custom data at event end (legacy BSON format, optional)
       OtherCustomData:
         $ref: "#/definitions/EventStartCustomData"
+        description: Other custom data (legacy BSON format, optional)
       CustomData:
         $ref: "#/definitions/EventCustomData"
+        description: Parsed custom data (new format with Start, End, Other)
